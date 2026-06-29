@@ -24,6 +24,7 @@ Module.register("MMM-AmbientBackground", {
 
   start() {
     this.scheduleTimer = null;
+    this.originalBackgroundVariable = null;
     this.applyState();
 
     if (this.config.enabled && this.config.scheduleEnabled) {
@@ -63,6 +64,18 @@ Module.register("MMM-AmbientBackground", {
     const root = document.documentElement;
 
     if (active) {
+      if (!this.originalBackgroundVariable) {
+        this.originalBackgroundVariable = {
+          wasPresent: Array.prototype.some.call(
+            root.style,
+            (property) => property === "--color-background"
+          ),
+          value: root.style.getPropertyValue("--color-background"),
+          priority: root.style.getPropertyPriority("--color-background")
+        };
+      }
+
+      root.style.setProperty("--color-background", this.config.blackColor);
       root.style.setProperty("--mmm-ambient-black", this.config.blackColor);
       root.style.setProperty("--mmm-ambient-accent", this.config.accentColor);
       root.style.setProperty(
@@ -77,6 +90,20 @@ Module.register("MMM-AmbientBackground", {
     root.style.removeProperty("--mmm-ambient-black");
     root.style.removeProperty("--mmm-ambient-accent");
     root.style.removeProperty("--mmm-ambient-cycle-seconds");
+
+    if (this.originalBackgroundVariable) {
+      if (this.originalBackgroundVariable.wasPresent) {
+        root.style.setProperty(
+          "--color-background",
+          this.originalBackgroundVariable.value,
+          this.originalBackgroundVariable.priority
+        );
+      } else {
+        root.style.removeProperty("--color-background");
+      }
+
+      this.originalBackgroundVariable = null;
+    }
   },
 
   isWithinSchedule(now) {

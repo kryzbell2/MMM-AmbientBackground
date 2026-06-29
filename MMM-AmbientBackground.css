@@ -11,6 +11,7 @@
 
 html.mmm-ambient-background-active,
 html.mmm-ambient-background-active body {
+  background-color: var(--mmm-ambient-black, #000000);
   animation: mmm-ambient-background-cycle
     var(--mmm-ambient-cycle-seconds, 45s) ease-in-out infinite;
 }

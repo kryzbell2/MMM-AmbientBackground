@@ -62,12 +62,28 @@ keep the effect inactive when scheduling is enabled.
 The animation respects the browser's `prefers-reduced-motion` setting by using
 the configured black color without cycling.
 
+## Testing visibility
+
+The default accent is intentionally subtle and may be difficult to see through
+mirror glass. To confirm that the animation is working, temporarily use a short
+cycle and a brighter green:
+
+```js
+scheduleEnabled: false,
+cycleSeconds: 8,
+accentColor: "#00aa22"
+```
+
+After confirming the effect, restore `accentColor` to `"#001207"` and
+`cycleSeconds` to the desired production value.
+
 ## How it works
 
 The module returns an empty `DocumentFragment`, so it creates no visible element
-and cannot affect MagicMirror layout. It adds a class and three CSS custom
-properties to the document root while active; its stylesheet uses those values
-to animate the page background.
+and cannot affect MagicMirror layout. While active, it sets MagicMirror's
+`--color-background` variable to the configured base color and adds a class and
+animation variables to the document root. The original inline background
+variable is restored exactly when the effect becomes inactive.
 
 ## License
 
