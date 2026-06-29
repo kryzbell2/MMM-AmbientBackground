@@ -1,0 +1,24 @@
+@keyframes mmm-ambient-background-cycle {
+  0%,
+  100% {
+    background-color: var(--mmm-ambient-black, #000000);
+  }
+
+  50% {
+    background-color: var(--mmm-ambient-accent, #001207);
+  }
+}
+
+html.mmm-ambient-background-active,
+html.mmm-ambient-background-active body {
+  animation: mmm-ambient-background-cycle
+    var(--mmm-ambient-cycle-seconds, 45s) ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.mmm-ambient-background-active,
+  html.mmm-ambient-background-active body {
+    animation: none;
+    background-color: var(--mmm-ambient-black, #000000);
+  }
+}

@@ -1,0 +1,74 @@
+# MMM-AmbientBackground
+
+A browser-only [MagicMirror²](https://magicmirror.builders/) module that gently
+cycles the mirror background from black to a very dark accent color and back.
+It renders no visible content, occupies no layout space, and has no server-side
+component or dependencies.
+
+## Compatibility
+
+Designed for MagicMirror² 2.36.x and standard modern browsers.
+
+## Installation
+
+From your MagicMirror `modules` directory:
+
+```bash
+git clone https://github.com/kryzbell2/MMM-AmbientBackground.git
+```
+
+No `npm install` step is required.
+
+## Configuration
+
+Add the module to `config/config.js`. Because the module has no visible region,
+its `position` should be omitted.
+
+```js
+{
+  module: "MMM-AmbientBackground",
+  config: {
+    enabled: true,
+    scheduleEnabled: false,
+    schedule: {
+      weekdays: [1, 2, 3, 4, 5],
+      startTime: "09:30",
+      endTime: "16:00"
+    },
+    cycleSeconds: 45,
+    blackColor: "#000000",
+    accentColor: "#001207"
+  }
+}
+```
+
+All configuration values are optional.
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `enabled` | `true` | Enables background control. |
+| `scheduleEnabled` | `false` | Restricts the effect to the configured schedule. |
+| `schedule.weekdays` | `[1, 2, 3, 4, 5]` | Start days; `0` is Sunday and `6` is Saturday. |
+| `schedule.startTime` | `"09:30"` | Inclusive local start time in 24-hour `HH:MM` format. |
+| `schedule.endTime` | `"16:00"` | Exclusive local end time in 24-hour `HH:MM` format. |
+| `cycleSeconds` | `45` | Duration of one complete black → accent → black cycle. |
+| `blackColor` | `"#000000"` | Base background color. |
+| `accentColor` | `"#001207"` | Dark accent color at the midpoint of the cycle. |
+
+Schedules may cross midnight. For example, Monday with `startTime: "22:00"`
+and `endTime: "02:00"` remains active until 02:00 Tuesday. Invalid time values
+keep the effect inactive when scheduling is enabled.
+
+The animation respects the browser's `prefers-reduced-motion` setting by using
+the configured black color without cycling.
+
+## How it works
+
+The module returns an empty `DocumentFragment`, so it creates no visible element
+and cannot affect MagicMirror layout. It adds a class and three CSS custom
+properties to the document root while active; its stylesheet uses those values
+to animate the page background.
+
+## License
+
+MIT
